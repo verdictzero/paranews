@@ -204,3 +204,30 @@ test("a member whose headline names no beat neither titles the story nor files i
   const u = buildClusters(unnamed, { now }).find((c) => /consciousness/.test(c.title))!;
   assert.deepEqual(u.topics, ["cryptids", "fortean"]);
 });
+
+test("a member any filter would hide does not headline a story it does not hide", () => {
+  // A travel guide grouped with Canadian Geographic's feature. Outvoted, so
+  // the story stays; it must not then speak for it.
+  const items = [
+    ...filler(40),
+    mk("Visit Gobekli Tepe and its ancient mysteries: getting there, what to see", "Travel Dudes", "press", 5, { topics: ["archaeology"], flags: ["offbeat"] }),
+    mk("The ancient mysteries of Gobekli Tepe", "Canadian Geographic", "genre", 4, { topics: ["archaeology"] }),
+  ];
+  const c = buildClusters(items, { now }).find((c) => /Gobekli/.test(c.title))!;
+  assert.equal(c.items.length, 2, "one story");
+  assert.deepEqual(c.flags, [], "outvoted, so shown");
+  assert.equal(c.title, "The ancient mysteries of Gobekli Tepe");
+});
+
+test("a majority hidden for different reasons hides the story", () => {
+  // IQM's 54-qubit sale: one weak-match headline and one offbeat one. Each
+  // flag sat on half the members, so neither was a majority.
+  const items = [
+    ...filler(40),
+    mk("IQM Sells 54-Qubit Radiance System to Korean Data Centre", "Quantum Computing Report", "genre", 5, { topics: ["science"], flags: ["weak-match"] }),
+    mk("QAI Buys IQM Radiance 54-Qubit System for Korean Data Centre", "Quantum Zeitgeist", "genre", 4, { topics: ["science"], flags: ["offbeat"] }),
+  ];
+  const c = buildClusters(items, { now }).find((c) => /Radiance/.test(c.title))!;
+  assert.equal(c.items.length, 2, "one story");
+  assert.ok(c.flags.some((f) => f === "weak-match" || f === "offbeat"), `flags were [${c.flags}]`);
+});

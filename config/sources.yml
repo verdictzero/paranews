@@ -1219,6 +1219,7 @@ publishers:
     # Music and K-drama sites.
     - Still Listening
     - Papo de Dorama
+    - Loudwire
     # Art marketplace: a beat word is a painting's title.
     - Artsy
     - Mandatory
@@ -1294,6 +1295,17 @@ publishers:
   # Within Algorithmic Entry Frameworks" for the Procure Space ETF.
   offbeat:
     - Stock Traders Daily
+    # Racing outlets: Wendigo is a chaser, The Meteorite a Group 1 at Cranbourne.
+    - Sporting Life
+    - The Jockey Club (UK)
+    - Racing.com
+    - racenet.com.au
+    - Breednet
+    - Sporting Post
+    - Just Horse Racing
+    - At The Races
+    - Racing Post
+    - Timeform
   entertainment_patterns:
     - '\b(?:movies?|films?|cinema|screen ?rant|comics?|anime|manga|otaku|gaming|game ?(?:rant|daily|spot|informer)|theatre|theater|broadway|playbill|fandom|geek|nerd|horror)\b'
   patterns:

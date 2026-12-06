@@ -3,6 +3,7 @@ import { looksLikeDomain, publisherKey, tokens as tokenize } from "./text.ts";
 import { bestTier, tierRank } from "./config.ts";
 import { sortTopics } from "./normalize.ts";
 import { bestTierOf, scoreCluster, writeUps } from "./rank.ts";
+import { HIDDEN_FLAGS } from "./visibility.ts";
 
 export interface ClusterOptions {
   now?: Date;
@@ -238,15 +239,19 @@ export function consensusTitle(all: Item[]): Item {
 }
 
 /**
- * The members whose own headline names the beat. A weak-match member is only
- * on a beat because its feed declared one, so it neither speaks for the group
- * nor adds a section: a Sasquatch Chronicles episode about near-death research
- * put a Daily Mail consciousness study on the Cryptids page. When no member
- * names a beat, all of them count, as before.
+ * The members that would be shown on their own. A weak-match member is only
+ * on a beat because its feed declared one: a Sasquatch Chronicles episode
+ * about near-death research put a Daily Mail consciousness study on the
+ * Cryptids page. A member any filter would hide is the same case from the
+ * other side: a travel guide that grouped with Canadian Geographic's
+ * Göbekli Tepe feature stayed visible, rightly, because it was outvoted,
+ * and then headlined the story as "Visit Göbekli Tepe: Timing, Getting
+ * There, What to See". Neither speaks for the group or adds a section. When
+ * every member is flagged, all of them count, as before.
  */
 function onBeat(members: Item[]): Item[] {
-  const named = members.filter((m) => !m.flags.includes("weak-match"));
-  return named.length ? named : members;
+  const shown = members.filter((m) => !m.flags.some((f) => HIDDEN_FLAGS.has(f)));
+  return shown.length ? shown : members;
 }
 
 /** A headline that can stand as the group's, rather than one outlet's packaging of it. */
@@ -316,5 +321,14 @@ export function distinctPublishers(members: Item[]): string[] {
 function majorityFlags(members: Item[]): Flag[] {
   const counts = new Map<Flag, number>();
   for (const m of members) for (const f of m.flags) counts.set(f, (counts.get(f) ?? 0) + 1);
-  return [...counts].filter(([, c]) => c * 2 > members.length).map(([f]) => f).sort();
+  const flags = [...counts].filter(([, c]) => c * 2 > members.length).map(([f]) => f);
+  // A majority hidden for different reasons is still a majority hidden. IQM's
+  // sale of a 54-qubit system was one weak-match and one offbeat headline:
+  // each flag on half the members, neither a majority, the story shown.
+  const hidden = members.filter((m) => m.flags.some((f) => HIDDEN_FLAGS.has(f))).length;
+  if (hidden * 2 > members.length && !flags.some((f) => HIDDEN_FLAGS.has(f))) {
+    const top = [...counts].filter(([f]) => HIDDEN_FLAGS.has(f)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+    flags.push(top[0]);
+  }
+  return flags.sort();
 }

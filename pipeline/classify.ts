@@ -598,7 +598,7 @@ const ENTERTAINMENT: RegExp[] = [
   /\bkids'? shows?\b|\bseries opener\b|\bgladiators\b|\b'?70s action show\b|\bandre the giant\b|(?<!real ghost hunter in )\bthe witch farm\b|\bbig laughs\b|\bspeculative fiction\b|\bspec ad\b|\beditorial cartoon\b|\bjokes,? explained\b|\balpha test\b|\bbeta test\b|\brecruits players\b|\bbest film\b|\bblackmagic\b|\bso long to film\b/i,
   /\b(?:fantasy|horror|thriller|mystery|ya|paranormal|gothic|supernatural) novels?\b/i,
   // A music blog's "Artist :: Title"; the Amityville remake's cast anecdotes.
-  /\s::\s|\bryan reynolds\b|\bhorror crew\b/i,
+  /\s::\s|\bryan reynolds\b|\bhorror crew\b|\bparanormal prison\b/i,
   /\btime loop\b[^.]{0,60}\b(?:stars? as|stars in|drama|debut)\b|\b(?:stars? as|drama)\b[^.]{0,60}\btime loop\b/i,
   /*
    * Apple TV's Dark Matter ran its second season through the archive window:
@@ -823,7 +823,7 @@ const OFFBEAT: RegExp[] = [
    */
   /\bmeteorite[- ]dials?\b|\bmeteorite watch(?:es)?\b|\b(?:its|a|the) dial\b[^.]{0,40}\bmeteorite\b|\bmeteorite\b[^.]{0,80}\b(?:gmt|calibre|automatic watch|inlays?|limited[- ]edition|collector pieces|knife|release date)\b|\b(?:watchmaker|gmt|calibre|limited[- ]edition|collector pieces|air jordan|rolex|armin strom|guerlain|davosa|formex|knis|caviar|torch lighter)\b[^.]{0,80}\bmeteorite\b/i,
   /\btourbillon\b|\bguilloch\w+|\bduffel\b|\bformex\b|\bessence ceramica\b|\bmuc-off\b|\bchain lube\b|\bhoka\b|\bair jordan\b|\barmada antimatter\b|\bantimatter by flux\b|\bmissile switch\b|\bblack hole recordings\b|\bout on black hole\b|\bblack hole of joy\b|\bnordvpn\b/i,
-  /\bkid in the meteorite\b|\bjigsaw meteorite\b|\bmeteorite glory\b|\bthe meteorite 20\d\d\b|\bmeteorite 20\d\d:|\b(?:off to|field for) the meteorite\b|\bmeteorite in first of three\b|\bcan rock meteorite\b|\bmeteorite\b[^.]{0,50}\b(?:horse betting|cranbourne)\b|\bcranbourne\b[^.]{0,50}\bmeteorite\b/i,
+  /\bkid in the meteorite\b|\bjigsaw meteorite\b|\bmeteorite glory\b|\bthe meteorite 20\d\d\b|\bmeteorite 20\d\d:|\b(?:off to|field for) the meteorite\b|\bmeteorite in first of three\b|\bcan rock meteorite\b|\bmeteorite\b[^.]{0,50}\b(?:horse betting|cranbourne)\b|\bcranbourne\b[^.]{0,50}\bmeteorite\b|\barkansaw kid\b|\$1 ?m(?:illion)? meteorite\b|\bthird time'?s? (?:a charm|lucky|luck) for [^.]{0,30}\bmeteorite\b/i,
   /\bdark matter (?:buys|technologies|and servicelink)\b|\bdark matter,\s*servicelink\b|\bservicelink\b|\bdark matter berlin\b/i,
   /\btokenomics\b|\bmarket ?cap\b|\bprice prediction\b|\blive charts\b/i,
   /*
@@ -905,7 +905,7 @@ const ATTRACTION =
  * worth more than the vendor list that surrounds it.
  */
 const GATHERING =
-  /\b(?:festival|fest|convention|expo|symposium|conclave|jamboree|comic[- ]?con|parade|gala|county fair|state fair|meet-?up|camp-?out|calling contest|conference|vendors?|tickets?|line-?up|registration|attendees?|keynote|speaks at|guest speakers?|cirque|horror-themed circus|las vegas show|touring show|immersive (?:event|experience)|(?:cryptid|bigfoot|ufo|paranormal|ghost|monster|para|scare|mysti)[- ]?con|(?:speech|lecture|talk) titled|chapter meetings?|monthly meetings?|ufo days|(?:bigfoot|ufo|ghost|monster|cryptid) bash|star part(?:y|ies)|astronomy night|stargazing (?:night|event|party)|workshop)\b/i;
+  /\b(?:festival|fest|convention|expo|symposium|conclave|jamboree|comic[- ]?con|parade|gala|county fair|state fair|meet-?up|camp-?out|calling contest|conference|vendors?|tickets?|line-?up|registration|attendees?|keynote|speaks at|guest speakers?|cirque|horror-themed circus|las vegas show|touring show|immersive (?:event|experience)|(?:cryptid|bigfoot|ufo|paranormal|ghost|monster|para|scare|mysti)[- ]?con|(?:speech|lecture|talk) (?:titled|entitled)|chapter meetings?|monthly meetings?|ufo days|(?:bigfoot|ufo|ghost|monster|cryptid) bash|star part(?:y|ies)|astronomy night|stargazing (?:night|event|party)|workshop)\b/i;
 
 /** A claim reported from the event, rather than the event's own housekeeping. */
 const GATHERING_NEWSWORTHY =
