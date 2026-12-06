@@ -185,16 +185,40 @@ async function archive({ item }: Job): Promise<Outcome> {
   return { id: item.id, publisher: item.publisher, ok: true, note: `${article.words} words${image ? ", image" : ""}` };
 }
 
+/**
+ * One story's ceiling. Every request has its own timeout, but the budget is
+ * only checked between stories, and run 483 spent its whole 25 minutes on
+ * one of them and printed nothing. A story that overruns is recorded as a
+ * failed attempt and the run moves on.
+ */
+const JOB_MS = 90_000;
+
 const started = Date.now();
 let attempted = 0;
+const total = Math.min(LIMIT, jobs.length);
 for (const job of jobs) {
   if (attempted >= LIMIT || Date.now() - started > BUDGET_MS) break;
   attempted++;
+  // Say which story is being fetched before fetching it, so a stall names itself in the log.
+  console.log(`[${attempted}/${total}] ${job.item.id} ${job.item.publisher}`);
+  // And record the attempt on disk first: if the step is killed mid-story,
+  // the committed status still backs that story off instead of retrying it
+  // first, every run, forever. The real outcome overwrites it below.
+  const pessimistic = structuredClone(status);
+  recordAttempt(pessimistic, job.item.id, "did not finish: the run stopped during this story", false, now);
+  saveStatus(pessimistic);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const overrun = new Promise<Outcome>((resolve) => {
+    timer = setTimeout(() => resolve(fail(job.item, `timed out after ${JOB_MS / 1000}s`, false)), JOB_MS);
+  });
   try {
-    outcomes.push(await archive(job));
+    outcomes.push(await Promise.race([archive(job), overrun]));
   } catch (err) {
     outcomes.push(fail(job.item, `crash: ${err instanceof Error ? err.message : String(err)}`, false));
+  } finally {
+    clearTimeout(timer);
   }
+  saveStatus(status);
 }
 
 pruneStatus(status, new Set(items.map((i) => i.id)));
@@ -213,3 +237,5 @@ console.log(
   `\n${clusters.length} visible stories: ${covered} already archived, ${jobs.length} queued, ${attempted} attempted, ` +
     `${ok} archived, ${resolved} Google News links resolved, ${written.length} shard(s) updated, ${Math.round((Date.now() - started) / 1000)}s.`,
 );
+// An abandoned story's socket or image job can keep the event loop alive after everything is written.
+process.exit(0);

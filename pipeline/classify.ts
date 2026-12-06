@@ -855,7 +855,7 @@ const OFFBEAT: RegExp[] = [
   // Thailand's UFO-shaped pulpit. A monk with a crash fragment is a claim and stays.
   /^(?=.*\bufo\b)(?!.*\b(?:crash|object|sighting|spotted|claims?)\b).*\b(?:monks?|buddha|buddhis\w+|temple|dharma|sermons?|pulpit)\b/i,
   /\bthings to know in\b|\bpostcard from\b|\bwhat'?s on in\b|\byowie on the loose\b|\bweather alert\b|\bbaba vanga\b/i,
-  /\bculinary\b|\bperuvian kitchen\b|\bcuisine\b|\bfamiliar flavou?rs\b|\bgetting there\b|\bwhat to see\b|\bnorthern lights\b[^.]{0,60}\b(?:hotels?|cruises?|resorts?|lodges?|igloos?|vacations?|trips?)\b|\b(?:hotels?|cruises?|resorts?)\b[^.]{0,60}\bnorthern lights\b/i,
+  /\bculinary\b|\bperuvian kitchen\b|\bcuisine\b|\bfamiliar flavou?rs\b|\bgetting there\b|\bwhat to see\b|\bnorthern lights\b[^.]{0,60}\b(?:hotels?|cruises?|resorts?|lodges?|igloos?|vacations?|trips?)\b|\b(?:hotels?|cruises?|resorts?)\b[^.]{0,60}\bnorthern lights\b|\bbest places to (?:go|stay|travel|visit)\b|\bbucket[- ]list\b|\bwhere to stay\b/i,
   /\brais\w* (?:a )?(?:record |over |more than |nearly |almost )(?:a\$|us\$|\$|£|€)[\d,.]+|\b(?:annual|holiday) donation\b|\bmakes (?:a |an )?donation\b|\bfor (?:\w+ )?charity\b|\bcharity (?:night|evening|event|walk|ball)\b/i,
   /\bwendigo\b[^.]{0,60}\b(?:aintree|racing|owners|primed|gold standard|under the spotlight)\b|\b(?:what we learned|racing)\b[^.]{0,60}\bwendigo\b/i,
   // "Bigfoot" as a nickname, and as newsroom slang for a star reporter.
