@@ -78,6 +78,8 @@ export interface SourcesFile {
     entertainment: string[];
     /** Regexes (string form) matched against the publisher name for the same purpose. */
     entertainment_patterns: string[];
+    /** Outlets whose beat words are always a ticker, a team or a product: every item gets the offbeat flag. */
+    offbeat?: string[];
   };
 }
 

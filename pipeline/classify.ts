@@ -31,7 +31,7 @@ const SCIENCE_CONTEXT = new RegExp(`${SCIENCE_SUBJECT.source}|${SCIENCE_AMBIENT.
  * as explosion kills mum and son" ran on the Fortean beat for a week.
  */
 const NAMED_CAUSE =
-  /\b(?:gas explosions?|explosions? (?:kill|injur|destroy|level)\w*|blasts? (?:kill|injur)\w*|plane crash|air ?strikes?|missiles?|shelling|car bombs?|pipeline blasts?|controlled (?:detonation|explosion)|sonic booms? from|quarry blast|emergency slides?)\b/i;
+  /\b(?:gas explosions?|explosions? (?:kill|injur|destroy|level)\w*|blasts? (?:kill|injur)\w*|plane crash|air ?strikes?|missiles?|shelling|car bombs?|pipeline blasts?|controlled (?:detonation|explosion)|sonic booms? from|quarry blast|emergency slides?|object \d{1,3}|light tank|pranks?|don'?t be alarmed)\b/i;
 
 /**
  * What a boom turns out to have been. Broader than NAMED_CAUSE because it
@@ -39,7 +39,7 @@ const NAMED_CAUSE =
  * any list that guards lights, objects or figures.
  */
 const BOOM_CAUSE =
-  /\b(?:explosions?|explod\w+|blasts?|refiner(?:y|ies)|chemical plant|transformers?|power (?:outage|cut|failure)s?|substation|fires?|flames?|blaze|ablaze|burn(?:s|ed|ing)?|earthquakes?|quakes?|seismic|volcan\w+|erupt\w*|spacex|starship|rockets?|re-?entry|re-?entering|sonic booms?|military (?:aircraft|jets?|planes?|exercises?|training)|fighter jets?|jets?|aircraft|flights?|planes?|declares? (?:an? )?emergency|emergency (?:landing|slides?)|air ?strikes?|missiles?|drones?|shelling|bombs?|gunfire|gunshots?|fireworks?|demolition|collaps\w+|crumbl\w+|thunder(?:storms?)?|lightning|construction|quarry|mining|chemical|industrial|reports? (?:an? )?incident)\b/i;
+  /\b(?:explosions?|explod\w+|blasts?|refiner(?:y|ies)|chemical plant|transformers?|power (?:outage|cut|failure)s?|substation|fires?|flames?|blaze|ablaze|burn(?:s|ed|ing)?|earthquakes?|quakes?|seismic|volcan\w+|erupt\w*|spacex|starship|rockets?|re-?entry|re-?entering|sonic booms?|military (?:aircraft|jets?|planes?|exercises?|training)|fighter jets?|jets?|aircraft|flights?|planes?|declares? (?:an? )?emergency|emergency (?:landing|slides?)|air ?strikes?|missiles?|drones?|shelling|bombs?|gunfire|gunshots?|fireworks?|demolition|collaps\w+|crumbl\w+|thunder(?:storms?)?|lightning|construction|quarry|mining|chemical|industrial|reports? (?:an? )?incident|smoke|plumes?|grenades?|flash-?bangs?|shootings?|ordnance|detonat\w+|engines? fail\w*|engine (?:failure|trouble|fire))\b/i;
 
 /** The cause is named only to be dismissed, or the boom is still being chased. */
 const BOOM_UNRESOLVED =
@@ -54,10 +54,10 @@ const BOOM_UNRESOLVED =
  * keeps the beat, so "Analysis of 50 near-death experiences" stays.
  */
 const NDE_CLOSE_CALL =
-  /^(?=.*\bnear[- ]death\b)(?!.*\b(?:stud(?:y|ies)|scien\w+|research\w*|analy[sz]\w+|patterns?|brains?|consciousness|afterlife|patients?|tunnels?|shapes?|colou?rs?|drawings?|sketch\w*|what happens|life after death|out-of-body|veridical|heaven|hell|god|jesus|angels?|souls?|spirits?|other side|saw|met|visions?|describes|encounters?|dying)\b).*\b(?:surviv\w+|overcom\w+|survival|life support|icu|(?:\d+|two|three|four|five|six|seven|eight|nine|ten|multiple|several|many|numerous) near[- ]death|musicians?|athletes?|recounts?|wwe|shoot|backstage|deadliest)\b/i;
+  /^(?=.*\bnear[- ]death\b)(?!.*\b(?:stud(?:y|ies)|scien\w+|research\w*|analy[sz]\w+|patterns?|brains?|consciousness|afterlife|patients?|tunnels?|shapes?|colou?rs?|drawings?|sketch\w*|what happens|life after death|out-of-body|veridical|heaven|hell|god|jesus|angels?|souls?|spirits?|other side|saw|met|visions?|describes|encounters?|dying)\b).*\b(?:surviv\w+|overcom\w+|survival|life support|icu|(?:\d+|two|three|four|five|six|seven|eight|nine|ten|multiple|several|many|numerous) near[- ]death|musicians?|athletes?|recounts?|wwe|shoot|backstage|deadliest|bounced? back)\b/i;
 
 // "Fighting for her life after death by hanging sentence" is a sentence, not the afterlife.
-const FORTEAN_IDIOM = new RegExp(`${NDE_CLOSE_CALL.source}|\\blife after death (?:by|sentence)\\b`, "i");
+const FORTEAN_IDIOM = new RegExp(`${NDE_CLOSE_CALL.source}|\\blife after death (?:by|sentence)\\b|\\bnear[- ]death\\b.{0,80}\\b(?:economic|economy|markets?|investors?|stocks?)\\b`, "i");
 
 const BOOM_EXPLAINED = new RegExp(`^(?!.*(?:${BOOM_UNRESOLVED.source})).*(?:${BOOM_CAUSE.source})`, "i");
 
@@ -65,7 +65,16 @@ const BOOM_EXPLAINED = new RegExp(`^(?!.*(?:${BOOM_UNRESOLVED.source})).*(?:${BO
  * What the science beat refuses, in three parts. Commerce and the UFO-politics
  * vocabulary are the guard that has always been there.
  */
-const SCIENCE_COMMERCE = /\b(?:invests? in|investments?|funding rounds?|series [a-e] rounds?|acquires?|acquisitions?|joint ventures?|partnerships?|joins? forces|memorand(?:um|a) of understanding|signs? (?:an? )?(?:mou|agreement|deal)|go[- ]to[- ]market|commerciali[sz]\w+|startups?|shareholders?|ipo|roadmaps?|ufos?|uaps?|pentagon|department of war|disclosure|whistleblowers?|abduct\w+|crash retrievals?|grusch|elizondo|coulthart|sparks (?:theor\w+|speculation)|sells?|orders|plans to scale|manufacturing|scaling support|awarded [^.]{0,40}contracts?|contracts? to supply|pdk|digital twin framework|wafer fabrication|advanced packaging|leads national mission|to install [^.]{0,30}quantum computer)\b/i;
+const SCIENCE_COMMERCE = /\b(?:invests? in|investments?|funding rounds?|series [a-e] rounds?|acquires?|acquisitions?|joint ventures?|partnerships?|joins? forces|memorand(?:um|a) of understanding|signs? (?:an? )?(?:mou|agreement|deal)|go[- ]to[- ]market|commerciali[sz]\w+|startups?|shareholders?|ipo|roadmaps?|ufos?|uaps?|pentagon|department of war|disclosure|whistleblowers?|abduct\w+|crash retrievals?|grusch|elizondo|coulthart|sparks (?:theor\w+|speculation)|sells?|orders|plans to scale|manufacturing|scaling support|awarded [^.]{0,40}contracts?|contracts? to supply|pdk|digital twin framework|wafer fabrication|advanced packaging|leads national mission|to install [^.]{0,30}quantum computer|cleanroom|x-ray tubes?)\b/i;
+
+/*
+ * The quantum-computing industry's announcements: a system "selected for" a
+ * national programme, a computer "delivered" or "commissioned", a GPU
+ * decoder, a listicle of companies. Qubit physics keeps the beat; these are
+ * procurement.
+ */
+const QC_COMMERCE =
+  /^(?=.*\b(?:qubits?|quantum comput\w+|quantum computers?)\b).*\b(?:selected for|delivers? (?:a |an )?\d+-qubit|commission(?:s|ed)?|companies|production lines?|control layer|program to (?:build|deploy)|testbed|nvqlink|integration unit|launches)\b/i;
 
 /*
  * "Black hole" is a British and Australian budget idiom, and on the science
@@ -90,10 +99,10 @@ const ASTRONOMY =
  * A quoted phrase that ends in the term is how a headline borrows it.
  */
 const SCIENCE_IDIOM =
-  /\b(?:referral|account recovery|internet|first amendment|hiring|capital|information|data|legal|bureaucra\w+|customer service)\s+black holes?\b|^(?!.*\b(?:scien\w+|physic\w+|research\w*|stud(?:y|ies)|discover\w*|detect\w*|observ\w+|spacetime|merg\w+|spin\w*|orbit\w*|massive|monster|impossible|hungry|giant)\b).*[‘'"“][^‘'"“’”]{0,40}\bblack hole[’'"”]|\bkind of a black hole\b|\bbigger black hole\b|\b(?:political|regulatory|corporate|institutional)\s+dark matter\b|[‘'"“]dark matter[’'"”]\s+(?:decisions?|deals?|moves?)|\bblue asteroid\b(?=[^.]{0,60}\b(?:republicans?|democrats?|gop|maga|trump|midterms?|county|north carolina)\b)|\babsolute asteroid\b|[‘'"“]asteroid!?[’'"”]|\basteroid hit takes out\b|\basteroid trial\b|\bai asteroid\b/i;
+  /\b(?:referral|account recovery|internet|first amendment|hiring|capital|information|data|legal|bureaucra\w+|customer service)\s+black holes?\b|^(?!.*\b(?:scien\w+|physic\w+|research\w*|stud(?:y|ies)|discover\w*|detect\w*|observ\w+|spacetime|merg\w+|spin\w*|orbit\w*|massive|monster|impossible|hungry|giant)\b).*[‘'"“][^‘'"“’”]{0,40}\bblack hole[’'"”]|\bkind of a black hole\b|\bbigger black hole\b|\b(?:political|regulatory|corporate|institutional)\s+dark matter\b|[‘'"“]dark matter[’'"”]\s+(?:decisions?|deals?|moves?)|\bblue asteroid\b(?=[^.]{0,60}\b(?:republicans?|democrats?|gop|maga|trump|midterms?|county|north carolina)\b)|\babsolute asteroid\b|[‘'"“]asteroid!?[’'"”]|\basteroid hit takes out\b|\basteroid trial\b|\bai asteroid\b|^(?!.*\b(?:scien\w+|physic\w+|research\w*|stud(?:y|ies)|desi|cosmolog\w+|expan\w+|weaken\w*|evolv\w+|survey|measure\w*|accelerat\w+)\b).*[‘'"“]dark energy[’'"”]|\b(?:gut|gut's|microbial|microbiome|genomic|genetic|biological|nutritional|dietary|cancer|cellular|protein|dna|food|immune)\s+[‘'"“]?dark matter\b|\bdark matter\b[’'"”]?\s+(?:cancer|immunotherapy|of the (?:genome|gut|cell|immune)|in your (?:dinner|food|gut|diet|body))|\bblack hole in (?:history|transparency|democracy|the record|records)\b|^(?=.*\b(?:humans? (?:are|driving|degrading|have)|human impacts?|species (?:are )?(?:now )?at risk|biodiversity)\b).*\b(?:mass extinctions?|biosphere)\b/i;
 
 const SCIENCE_NOT = new RegExp(
-  `${SCIENCE_COMMERCE.source}|^(?!.*(?:${ASTRONOMY.source})).*(?:${BUDGET_BLACK_HOLE.source}|${SCIENCE_IDIOM.source})`,
+  `${SCIENCE_COMMERCE.source}|${QC_COMMERCE.source}|^(?!.*(?:${ASTRONOMY.source})).*(?:${BUDGET_BLACK_HOLE.source}|${SCIENCE_IDIOM.source})`,
   "i",
 );
 
@@ -118,7 +127,7 @@ export const TOPIC_RULES: readonly { topic: Topic; re: RegExp; unless?: RegExp }
     // airspace during massive Russian attack on Ukraine" and an Indian vessel
     // struck near Oman are the Ukraine war and the Red Sea, and the beat's own
     // vocabulary is the only thing they share with it.
-    unless: /\b(?:russian (?:attack|drones?|missiles?)|attack on ukraine|houthis?|massive (?:russian )?attack|vessel near oman|zmiinyi|snake island|flying saucer moon|ai teams up)\b/i,
+    unless: /\b(?:russian (?:attack|drones?|missiles?)|attack on ukraine|houthis?|massive (?:russian )?attack|vessel near oman|zmiinyi|snake island|flying saucer moon|ai teams up)\b|^(?!.*\b(?:ufos?|uaps?|aliens?|unidentified|craft)\b).*(?:\b(?:moons?|orbits?|orbiting|planets?|asteroids?|comets?|flyby|rings)\b[^.]{0,80}\bclose encounters?\b|\bclose encounters?\b[^.]{0,40}\b(?:asteroids?|comets?|moons?|flyby|marine life|wildlife|dolphins?|sharks?|whales?|bears?)\b)|\bwind turbines?\b|\bblamed on a ufo\b|\binside a [‘'"“]flying saucer|\bride out\b[^.]{0,80}\bflying saucer/i,
   },
   {
     /*
@@ -154,7 +163,7 @@ export const TOPIC_RULES: readonly { topic: Topic; re: RegExp; unless?: RegExp }
     // apparition" on a red carpet reached the Hauntings beat.
     // Ghost voters and ghost workers are payroll and ballot fraud, a "ghost
     // poop" is a gut-health column, and a cosmic ghost is a nebula.
-    unless: /\bghost(?:[- ]?like)? (?:galax\w+|particles?|imaging|nuclei|nucleus|peaks?|branch(?:es)?|stars?)\b|\bphantom energy\b|\bmaxwell'?s demons?\b|\bghost (?:poops?|voters?|workers?|employees?|payroll|guns?|kitchens?|flights?)\b|\bcosmic (?:ghosts?|poltergeists?|spectres?|specters?|phantoms?)\b|\bbetelgeuse\b[^.]{0,40}\bhaunted\b|\b(?:une|la|l'|chaque|son|sa|ses|leur|cette|nouvelle|dernière|première|rare|très rare|courte|brève|fait une) apparitions?\b|\bapparitions? (?:publiques?|télévisées?|remarquées?|de|du|des|sur|au|à|aux)\b|\b(?:asteroids?|nebulae?|stellar|galax\w+|telescopes?|webb(?! city)|hubble|jwst|supernovae?|quasars?|pulsars?)\b|\bhaunted by (?:\w+ ){0,2}(?:words|memories|regrets?|guilt|debts?|the past|his past|her past|mistakes?|decisions?|loss(?:es)?)\b|\bwarren collection\b[^.]{0,80}\b(?:work permits?|staff|recruit\w*|belfast|malta|jobs?)\b|\bspirit of (?:service|christmas|the season|giving|community|adventure|competition|cooperation|innovation|the game|sportsmanship|aloha|halloween)\b/i,
+    unless: /\bghost(?:[- ]?like)? (?:galax\w+|particles?|imaging|nuclei|nucleus|peaks?|branch(?:es)?|stars?)\b|\bphantom energy\b|\bmaxwell'?s demons?\b|\bghost (?:poops?|voters?|workers?|employees?|payroll|guns?|kitchens?|flights?)\b|\bcosmic (?:ghosts?|poltergeists?|spectres?|specters?|phantoms?)\b|\bbetelgeuse\b[^.]{0,40}\bhaunted\b|\b(?:une|la|l'|chaque|son|sa|ses|leur|cette|nouvelle|dernière|première|rare|très rare|courte|brève|fait une) apparitions?\b|\bapparitions? (?:publiques?|télévisées?|remarquées?|de|du|des|sur|au|à|aux)\b|\b(?:asteroids?|nebulae?|stellar|galax\w+|telescopes?|webb(?! city)|hubble|jwst|supernovae?|quasars?|pulsars?)\b|\bhaunted by (?:\w+ ){0,2}(?:words|memories|regrets?|guilt|debts?|the past|his past|her past|mistakes?|decisions?|loss(?:es)?)\b|\bwarren collection\b[^.]{0,80}\b(?:work permits?|staff|recruit\w*|belfast|malta|jobs?)\b|\bspirit of (?:service|christmas|the season|giving|community|adventure|competition|cooperation|innovation|the game|sportsmanship|aloha|halloween)\b|\bghosts? of christmas (?:past|present|future|yet to come)\b(?![^.]*\bparanormal\b)|\braises? (?:the )?spect(?:er|re) of\b|\bnamed (?:\w+ and )?ghost\b|\bghostly presence floating\b|\bjupiter'?s apparition\b|\bapparition near\b|\b(?:neutrinos?|comets?|meteors?)\b|\bapparitions? of (?:our lady|the (?:blessed )?virgin|mary|st\.? joseph|saint joseph)\b|\bour lady of\b|\bmarian apparitions?\b|\bflood defences?\b|\bdefence works\b/i,
     re: /\b(ghosts?|ghostly(?=\s+(?:figures?|presences?|apparitions?|shapes?|forms?|entit(?:y|ies)|voices?|footsteps?|footprints?|woman|women|man|men|child|children|monk|nun|face|faces|image|images|encounters?|activity|possessions?|rituals?|attacks?|forces?|beings?|happenings?|goings?|tales?|stor(?:y|ies)|legends?|hauntings?|spirits?)\b)|haunted|hauntings\b|haunting\b(?=\s+(?:at|in|of|on|near|inside|that|which|was|is|began|continues|reported|claims?)\b|[.,;:!?"'\)]|$)|poltergeists?|paranormal|apparitions?|spirits? (?:of|in|at)|s[eé]ances?|exorcis(?:m|t|ts)|(?:something|someone|anything)\s+(?:demonic|ghostly|unholy)|demonic(?=\s+(?:figures?|presences?|apparitions?|shapes?|forms?|entit(?:y|ies)|voices?|footsteps?|footprints?|woman|women|man|men|child|children|monk|nun|face|faces|image|images|encounters?|activity|possessions?|rituals?|attacks?|forces?|beings?|happenings?|goings?|tales?|stor(?:y|ies)|legends?|hauntings?|spirits?)\b)|possession|ouija|medium(?:s|ship)?|afterlife|phantoms?|spectres?|specters?|shadow (?:people|figures?)|conjuring house|annabelle|warren collection|amityville|enfield (?:poltergeist|haunting)|most haunted|ghost hunters?|ghost hunting|(?:inhuman|evil|malevolent) spirits?|haunted dolls?|possessed dolls?|spirit box|met the devil|the devil at|satan(?:ic)?|demons?|overnight investigation|paranormal (?:investigat\w+|research\w+|group|team|society|activity))\b/i,
   },
   {
@@ -184,7 +193,7 @@ export const TOPIC_RULES: readonly { topic: Topic; re: RegExp; unless?: RegExp }
      * named within a clause of them.
      */
     topic: "fortean",
-    re: /\b(high strangeness|high weirdness|fortean|ultraterrestrials?|superspectrum|men in black\b(?=[^.]{0,40}\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b)|(?<=\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b[^.]{0,40})men in black|window areas?\b(?=[^.]{0,40}\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b)|(?<=\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b[^.]{0,40})window areas?|contactees?|indrid cold|crop circles?|cattle mutilations?|animal mutilations?|livestock mutilations?|black[- ]eyed (?:children|kids)|phantom (?:hitchhikers?|callers?|clowns?|vehicles?|aircraft|helicopters?|cars?|trains?)|black helicopters?|skyquakes?|earth ?lights|ley lines?|tree knocks?|wood knocks?|synchronicit(?:y|ies)|(?:ufo|sighting) flaps?|rains? of (?:fish|frogs)|rain(?:ed|ing) (?:fish|frogs)|(?:fish|frogs) (?:fell|falling|rained) from the sky|near[- ]death experiences?|shared death experiences?|terminal lucidity|out[- ]of[- ]body|reincarnation|past[- ]life (?:memor\w+|regression|recall)|past lives (?:research|memor\w+|stud\w+|regression|recall)|(?:recall\w*|remember\w*|stud(?:y|ies) of|research into) past lives|premonitions?|psychic|telepath(?:y|ic)|clairvoyan\w+|precognition|extrasensory perception|remote viewing|parapsycholog\w+|survival of consciousness|spontaneous human combustion|bermuda triangle|missing 411|dyatlov|skinwalker ranch|virgin mary|weeping (?:statue|madonna)|marian apparitions?|approved miracles|miracle (?:healing|cure)s?|lourdes|consciousness (?:exists )?beyond|life after death|the other side\b(?! of ))\b/i,
+    re: /\b(high strangeness|high weirdness|fortean|ultraterrestrials?|superspectrum|men in black\b(?=[^.]{0,40}\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b)|(?<=\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b[^.]{0,40})men in black|window areas?\b(?=[^.]{0,40}\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b)|(?<=\b(?:ufos?|uaps?|witness\w*|encounters?|encountered|visit\w*|sightings?|phenomen\w+|abduct\w+|mothman|contactees?|silenc\w+|paranormal|paranormal)\b[^.]{0,40})window areas?|contactees?|indrid cold|crop circles?|cattle mutilations?|animal mutilations?|livestock mutilations?|black[- ]eyed (?:children|kids)|phantom (?:hitchhikers?|callers?|clowns?|vehicles?|aircraft|helicopters?|cars?|trains?)|black helicopters?|skyquakes?|earth ?lights|ley lines?|tree knocks?|wood knocks?|synchronicit(?:y|ies)|(?:ufo|sighting) flaps?|rains? of (?:fish|frogs)|rain(?:ed|ing) (?:fish|frogs)|(?:fish|frogs) (?:fell|falling|rained) from the sky|near[- ]death experiences?|shared death experiences?|terminal lucidity|out[- ]of[- ]body|reincarnation|past[- ]life (?:memor\w+|regression|recall)|past lives (?:research|memor\w+|stud\w+|regression|recall)|(?:recall\w*|remember\w*|stud(?:y|ies) of|research into) past lives|premonitions?|psychic|telepath(?:y|ic)|clairvoyan\w+|precognition|extrasensory perception|remote viewing|parapsycholog\w+|survival of consciousness|spontaneous human combustion|bermuda triangle|missing 411|dyatlov|skinwalker ranch|virgin mary|weeping (?:statue|madonna)|marian apparitions?|apparitions? of (?:our lady|the (?:blessed )?virgin|mary|st\.? joseph|saint joseph)|approved miracles|miracle (?:healing|cure)s?|lourdes|consciousness (?:exists )?beyond|life after death|the other side\b(?! of ))\b/i,
 
     unless: FORTEAN_IDIOM,
   },
@@ -244,6 +253,8 @@ export const TOPIC_RULES: readonly { topic: Topic; re: RegExp; unless?: RegExp }
      */
     topic: "temporal",
     re: /\b(time slips?|(?<!screen[- ])time loops?|time anomal\w+|temporal anomal\w+|chrononauts?|retrocausal\w+|closed timelike curves?|chronology protection|grandfather paradox|bootstrap paradox|causal loops?|mandela effect|glitch in the matrix|arrow of time|(?<!real[- ])time[- ]travell?(?:ers?|ing)?\b(?=[^.]{0,45}\b(?:real|really|proof|proves?|proven|evidence|claims?|claiming|hoax|debunk\w*|physics|scientific|science|theor(?:y|ies)|paradox|possible|impossible|machines?|experiments?|relativity|wormholes?|conspirac\w+|warns?|predicts?|reveals?|insists?|visited|year \d{3,4}|from \d{3,4}|from the year)\b)|(?<=\b(?:real|really|proof|proves?|proven|evidence|claims?|claiming|hoax|debunk\w*|physics|scientific|science|theor(?:y|ies)|paradox|possible|impossible|machines?|experiments?|relativity|wormholes?|conspirac\w+|warns?|predicts?|reveals?|insists?|visited|year \d{3,4}|from \d{3,4}|from the year)\b[^.]{0,45})(?<!real[- ])time[- ]travell?(?:ers?|ing)?)\b/i,
+    // "The Mandela Effect and why it matters in business"; a gummy pack's "time loop".
+    unless: /\bmandela effect\b[^.]{0,40}\b(?:business|marketing|brands?|sales)\b|\bgummy\b|\bchiikawa\b/i,
   },
   {
     /*
@@ -571,6 +582,25 @@ const ENTERTAINMENT: RegExp[] = [
   // Roblox and Fisch event guides, short-drama sites, "what to watch" columns, a Close Encounters cast retrospective.
   /\bclose encounters (?:of the third kind )?cast\b|\bwhere the stars landed\b|\bshort drama\b|\bplot summary\b|\bwatch this fan story\b|\bwatchflick\b|\b(?:adopt me|fisch|steal an egg)\b|\b(?:companion|event|box|mutation|variants?) guide\b|\bwhat to watch (?:on|friday|saturday|sunday|tonight|today|this (?:week|weekend))\b|\bwhat to watch\s*$|\bhalloween watch\b|\bkids'? show\b/i,
   /*
+   * Paranormal Activity is a film franchise and, this autumn, a stage show on
+   * a UK tour: the Lowry, York's Grand Opera House, Norwich, Bristol, then
+   * Australia. The phenomenon is written in lower case in a sentence-case
+   * headline ("paranormal activity found at abandoned CT hospital"); the
+   * title keeps its capitals among lower-case words ("Paranormal Activity
+   * brings supernatural scares to Salford's Lowry"). Title-case headlines
+   * cannot be told apart that way, so they need the production's own words.
+   */
+  /^(?=.*\bParanormal Activity\b)(?=(?:.*?\s(?!(?:a|an|the|of|in|on|at|to|for|and|or|but|with|by|from|as|vs|is|are|was|del|de|la|le)\b)[a-z][\w'’-]*){2})/,
+  /\bparanormal activity (?:\d+\b|review\b|game\b|is coming to|coming to|to hit|brings supernatural|extends|delayed|moves to|turned a|now a|production photos|[–—-] grand opera house)|^paranormal activity\s*[:|]|\bjames wan\b|\boren peli\b|\bthe marked ones\b|\bparanormal activity\b[^.]{0,40}\b(?:musical|stages|lowry|opera house|(?:uk|first ever|national|australian) tour)\b/i,
+  // A journal's book reviews: "Unseen Thing: The Mulmur Hills Poltergeist, by Christopher Dodd".
+  /,\s+(?:by|edited by)\s+[A-Z][\w.'’-]+(?:\s+[A-Z][\w.'’-]+){1,3}(?:,.*)?\s*$/,
+  /\btrailers? (?:&|and) (?:videos|release details)\b|\(\s*(?:19|20)\d{2}\s*\)\s*trailers?\b/i,
+  /\bkids'? shows?\b|\bseries opener\b|\bgladiators\b|\b'?70s action show\b|\bandre the giant\b|(?<!real ghost hunter in )\bthe witch farm\b|\bbig laughs\b|\bspeculative fiction\b|\bspec ad\b|\beditorial cartoon\b|\bjokes,? explained\b|\balpha test\b|\bbeta test\b|\brecruits players\b|\bbest film\b|\bblackmagic\b|\bso long to film\b/i,
+  /\b(?:fantasy|horror|thriller|mystery|ya|paranormal|gothic|supernatural) novels?\b/i,
+  // A music blog's "Artist :: Title"; the Amityville remake's cast anecdotes.
+  /\s::\s|\bryan reynolds\b|\bhorror crew\b/i,
+  /\btime loop\b[^.]{0,60}\b(?:stars? as|stars in|drama|debut)\b|\b(?:stars? as|drama)\b[^.]{0,60}\btime loop\b/i,
+  /*
    * Apple TV's Dark Matter ran its second season through the archive window:
    * 97 recaps, finale explainers and cast interviews, every one of them filed
    * under physics. Cassini's "Grand Finale" is the only finale that is science.
@@ -811,6 +841,29 @@ const OFFBEAT: RegExp[] = [
   /\bbronco\b|\btrailhawk\b|\bjeep\b|\bafter reconciling with\b/i,
   // A prediction market's page on whether aliens will be confirmed is a betting line.
   /\bprediction markets?\b|\bodds & prediction\b|\bpolymarket\b|\bkalshi\b|\bbetting odds\b/i,
+  /*
+   * The week of 30 November: a UFO synth, UFO running shoes, a UFO lighting
+   * truss and high-bay fixture, the Bigfoot monster truck and travel trailer,
+   * UFO Ghana and the United Filipino Organizations, Dark Matter's mortgage
+   * software again, a Wendigo who is a Gold Cup chaser again, the Yowie on
+   * the Loose column, "5 Things To Know In East Haven", a clairvoyance
+   * evening's charity total, Baba Vanga's monthly prophecy, a Peruvian
+   * restaurant called The Nazca Lines, northern-lights hotels and cruises.
+   */
+  /\bhigh bay\b|\bright fixture\b|\bpre-rig\b|\btruss\b|\bsynth(?:esizer)?s?\b|\b(?:running|trail|road trainer) shoes?\b|\bran in \d+ shoes\b|\$\d+ off\b|\bop-?amps?\b|\bhifi\b|\bbundle offer\b|\bmonster trucks?\b|\btravel trailers?\b|\bbigfoot trailer\b|\bbigfoot (?!(?:19|20)\d{2}\b)\d+\w*\b|\bbigfoot books\b/i,
+  /\bufo (?:urges|ghana|calls on|demands)\b|\buap bpc\b|\bwad 20\d\d\b|\bkey4050\b|\bnoon year'?s eve\b|\bcotality\b|\bempower los\b|\bmortgage\b|\blenders?\b/i,
+  // Thailand's UFO-shaped pulpit. A monk with a crash fragment is a claim and stays.
+  /^(?=.*\bufo\b)(?!.*\b(?:crash|object|sighting|spotted|claims?)\b).*\b(?:monks?|buddha|buddhis\w+|temple|dharma|sermons?|pulpit)\b/i,
+  /\bthings to know in\b|\bpostcard from\b|\bwhat'?s on in\b|\byowie on the loose\b|\bweather alert\b|\bbaba vanga\b/i,
+  /\bculinary\b|\bperuvian kitchen\b|\bcuisine\b|\bfamiliar flavou?rs\b|\bgetting there\b|\bwhat to see\b|\bnorthern lights\b[^.]{0,60}\b(?:hotels?|cruises?|resorts?|lodges?|igloos?|vacations?|trips?)\b|\b(?:hotels?|cruises?|resorts?)\b[^.]{0,60}\bnorthern lights\b/i,
+  /\brais\w* (?:a )?(?:record |over |more than |nearly |almost )(?:a\$|us\$|\$|£|€)[\d,.]+|\b(?:annual|holiday) donation\b|\bmakes (?:a |an )?donation\b|\bfor (?:\w+ )?charity\b|\bcharity (?:night|evening|event|walk|ball)\b/i,
+  /\bwendigo\b[^.]{0,60}\b(?:aintree|racing|owners|primed|gold standard|under the spotlight)\b|\b(?:what we learned|racing)\b[^.]{0,60}\bwendigo\b/i,
+  // "Bigfoot" as a nickname, and as newsroom slang for a star reporter.
+  /\b[A-Z][a-z]+(?: [A-Z]\.)? ["“]Bigfoot["”] [A-Z][a-z]+/,
+  /\bwashington post bigfoot\b|\bbigfoot bob woodward\b|\breform uk\b|\bkemi badenoch\b/i,
+  // Digests and columns that list the week: "From Bigfoot files to a bestseller, a SWAT standoff and a 42-mile chase".
+  /^from [^,]{3,40} to [^,]{3,40}, (?:a|an) |\bpublisher'?s commentary\b|\bmobile studio\b|\btom friedman'?s ufo\b|\bstudio detritus\b|\bface of halloween\b/i,
+  /^(?!.*\b(?:claims?|speculation|aliens?|craft|cloaked|sightings?|theor\w+)\b).*\bsaucer of a cloud\b/i,
   // A digest of a dozen items mentions an exorcism the way it mentions Puebla.
   /^(?:[^,]+,){8,}/,
   /\brolls-royce\b|\bgolden retrievers?\b|\bregulatory dark matter\b/i,
@@ -852,7 +905,7 @@ const ATTRACTION =
  * worth more than the vendor list that surrounds it.
  */
 const GATHERING =
-  /\b(?:festival|fest|convention|expo|symposium|conclave|jamboree|comic[- ]?con|parade|gala|county fair|state fair|meet-?up|camp-?out|calling contest|conference|vendors?|tickets?|line-?up|registration|attendees?|keynote|speaks at|guest speakers?|cirque|horror-themed circus|las vegas show|touring show|immersive (?:event|experience)|(?:cryptid|bigfoot|ufo|paranormal|ghost|monster|para|scare|mysti)[- ]?con|(?:speech|lecture|talk) titled|chapter meetings?|monthly meetings?|ufo days|(?:bigfoot|ufo|ghost|monster|cryptid) bash)\b/i;
+  /\b(?:festival|fest|convention|expo|symposium|conclave|jamboree|comic[- ]?con|parade|gala|county fair|state fair|meet-?up|camp-?out|calling contest|conference|vendors?|tickets?|line-?up|registration|attendees?|keynote|speaks at|guest speakers?|cirque|horror-themed circus|las vegas show|touring show|immersive (?:event|experience)|(?:cryptid|bigfoot|ufo|paranormal|ghost|monster|para|scare|mysti)[- ]?con|(?:speech|lecture|talk) titled|chapter meetings?|monthly meetings?|ufo days|(?:bigfoot|ufo|ghost|monster|cryptid) bash|star part(?:y|ies)|astronomy night|stargazing (?:night|event|party)|workshop)\b/i;
 
 /** A claim reported from the event, rather than the event's own housekeeping. */
 const GATHERING_NEWSWORTHY =

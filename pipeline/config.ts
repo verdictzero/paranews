@@ -67,6 +67,7 @@ function validate(file: SourcesFile): void {
   if (!TIER_SET.has(file.publishers.default)) throw new Error("sources.yml: publishers.default invalid");
   file.publishers.entertainment ??= [];
   file.publishers.entertainment_patterns ??= [];
+  file.publishers.offbeat ??= [];
   for (const p of file.publishers.entertainment_patterns) new RegExp(p, "i");
 }
 
@@ -119,6 +120,14 @@ export function isEntertainmentPublisher(name: string): boolean {
   }
   if (entertainment.exact.has(publisherKey(name))) return true;
   return entertainment.patterns.some((re) => re.test(name));
+}
+
+let offbeatPublishers: Set<string> | undefined;
+
+/** True for outlets whose beat words are always a ticker, a team or a product, never the phenomenon. */
+export function isOffbeatPublisher(name: string): boolean {
+  offbeatPublishers ??= new Set((loadSources().publishers.offbeat ?? []).map(publisherKey));
+  return offbeatPublishers.has(publisherKey(name));
 }
 
 export function tierRank(t: Tier): number {

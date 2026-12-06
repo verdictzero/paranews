@@ -1210,6 +1210,15 @@ publishers:
     - Sportskeeda
     - JustWatch
     - TVGuide.co.uk
+    # Satire: the Onion's Bigfoot tax return is a joke about the news, not news.
+    - The Onion
+    - The Babylon Bee
+    - ClickHole
+    - Reductress
+    - The Hard Times
+    # Music and K-drama sites.
+    - Still Listening
+    - Papo de Dorama
     # Art marketplace: a beat word is a painting's title.
     - Artsy
     - Mandatory
@@ -1280,6 +1289,11 @@ publishers:
     - UFO Network
     - E! Online
     - E! News
+  # Outlets whose beat words are always a ticker, a team or a product. Every
+  # item gets the offbeat flag. Stock Traders Daily files "(UFO) Movement
+  # Within Algorithmic Entry Frameworks" for the Procure Space ETF.
+  offbeat:
+    - Stock Traders Daily
   entertainment_patterns:
     - '\b(?:movies?|films?|cinema|screen ?rant|comics?|anime|manga|otaku|gaming|game ?(?:rant|daily|spot|informer)|theatre|theater|broadway|playbill|fandom|geek|nerd|horror)\b'
   patterns:

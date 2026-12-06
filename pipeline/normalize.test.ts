@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeEntry, parseDate } from "./normalize.ts";
+import { computeFlags, normalizeEntry, parseDate } from "./normalize.ts";
 import type { SourceConfig } from "./types.ts";
 
 const now = new Date("2026-09-06T12:00:00Z");
@@ -100,4 +100,11 @@ test("parseDate collapses missing, garbage and future dates to now", () => {
   assert.equal(parseDate("yesterday-ish", now), now.toISOString());
   assert.equal(parseDate("2027-01-01T00:00:00Z", now), now.toISOString());
   assert.equal(parseDate("Sat, 05 Sep 2026 10:00:00 GMT", now), "2026-09-05T10:00:00.000Z");
+});
+
+test("a satire site and a stock-signals site are flagged whatever the headline says", () => {
+  assert.ok(computeFlags("IRS Releases Bigfoot's Tax Records", "The Onion").includes("entertainment"));
+  assert.ok(computeFlags("Responsive Playbooks and the UFO Inflection", "Stock Traders Daily").includes("offbeat"));
+  // The same headline from anyone else is judged on its words.
+  assert.ok(!computeFlags("Responsive Playbooks and the UFO Inflection", "Reuters").includes("offbeat"));
 });

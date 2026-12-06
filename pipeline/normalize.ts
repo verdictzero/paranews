@@ -1,6 +1,6 @@
 import type { RawEntry } from "./feeds.ts";
 import { TOPICS, type Flag, type Item, type SourceConfig, type Topic } from "./types.ts";
-import { isEntertainmentPublisher, publisherTier } from "./config.ts";
+import { isEntertainmentPublisher, isOffbeatPublisher, publisherTier } from "./config.ts";
 import { classifyFlags, classifyTopics, isOffTopic, namesNoBeat } from "./classify.ts";
 import { cleanTitle, collapseWhitespace, itemId, normalizeTitle, stripHtml, stripPublisherSuffix, stripSectionSuffix, truncate } from "./text.ts";
 
@@ -79,6 +79,7 @@ export function normalizeEntry(entry: RawEntry, source: SourceConfig, now: Date)
 export function computeFlags(title: string, publisher: string): Flag[] {
   const flags = new Set<Flag>(classifyFlags(title));
   if (isEntertainmentPublisher(publisher)) flags.add("entertainment");
+  if (isOffbeatPublisher(publisher)) flags.add("offbeat");
   if (namesNoBeat(title)) flags.add("weak-match");
   return [...flags].sort();
 }
