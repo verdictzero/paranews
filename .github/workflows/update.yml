@@ -62,8 +62,16 @@ jobs:
 
       # Reader copies and lead images for new stories. Budgeted so the run
       # always fits the half-hour cadence; the backlog drains across runs.
+      #
+      # The script's budget is checked between stories, so one that never
+      # finishes is not bounded by it, and continue-on-error does not help
+      # when the job's own 25 minutes run out first: run 483 spent all 25 in
+      # this step and nothing was built or deployed. A step timeout makes a
+      # hang cost this step only; the reader copies already written are
+      # still committed and the site still builds.
       - name: Archive articles
         continue-on-error: true
+        timeout-minutes: 10
         run: npm run articles
 
       - name: Commit new data
