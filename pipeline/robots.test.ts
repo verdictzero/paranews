@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RobotsCache, parseRobots, robotsAllows } from "./robots.ts";
+import { RobotsCache, matchRule, parseRobots, robotsAllows } from "./robots.ts";
 
 const SAMPLE = `
 # comment
@@ -61,4 +61,21 @@ test("cache: one fetch per origin, 4xx allows, 5xx and errors defer", async () =
     "https://down.example/robots.txt",
     "https://dead.example/robots.txt",
   ]);
+});
+
+test("a run of wildcards is matched in linear time, not by backtracking", () => {
+  // WeatherBug's robots.txt, verbatim in shape: 88 stars before each path.
+  // As a regex this hung the archiver for 25 minutes on one story.
+  const rule = `${"*".repeat(88)}/life/pollen$`;
+  const started = performance.now();
+  assert.equal(matchRule(rule, "/news/Geminid-Meteor-Shower-2026-When-to-Watch-Without-Staying-Up-All-Night"), false);
+  assert.equal(matchRule(rule, "/en/us/life/pollen"), true);
+  assert.ok(performance.now() - started < 50, "decided in milliseconds");
+
+  // The usual forms keep their meaning: prefix, wildcard, anchored end.
+  assert.equal(matchRule("/private", "/private/x"), true);
+  assert.equal(matchRule("/*.pdf$", "/a/b.pdf"), true);
+  assert.equal(matchRule("/*.pdf$", "/a/b.pdf?x=1"), false);
+  assert.equal(matchRule("/a*b", "/axxbyy"), true);
+  assert.equal(matchRule("/a*b", "/axxcyy"), false);
 });

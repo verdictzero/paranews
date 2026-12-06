@@ -45,11 +45,39 @@ export function robotsAllows(rules: RobotsRules, path: string): boolean {
   return best ? best.allow : true;
 }
 
-function matchRule(pattern: string, path: string): boolean {
+/**
+ * Wildcard match without a regex. WeatherBug's robots.txt allows paths
+ * written with 88 consecutive `*`; as a regex that is 88 `.*` in a row, and
+ * testing it against a path that does not match backtracks for longer than
+ * the run has. It hung the article archiver on the runner for 25 minutes,
+ * blocking the event loop so no timeout could fire. This is the classic
+ * two-pointer glob match: it never backtracks past the last star, so it is
+ * O(pattern × path) at worst. An unanchored rule is a prefix, the same as
+ * one with a trailing `*`.
+ */
+export function matchRule(pattern: string, path: string): boolean {
   const anchored = pattern.endsWith("$");
-  const body = anchored ? pattern.slice(0, -1) : pattern;
-  const re = "^" + body.split("*").map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + (anchored ? "$" : "");
-  return new RegExp(re).test(path);
+  const pat = anchored ? pattern.slice(0, -1) : `${pattern}*`;
+  let i = 0;
+  let j = 0;
+  let star = -1;
+  let mark = 0;
+  while (j < path.length) {
+    if (i < pat.length && pat[i] === "*") {
+      star = i++;
+      mark = j;
+    } else if (i < pat.length && pat[i] === path[j]) {
+      i++;
+      j++;
+    } else if (star >= 0) {
+      i = star + 1;
+      j = ++mark;
+    } else {
+      return false;
+    }
+  }
+  while (i < pat.length && pat[i] === "*") i++;
+  return i === pat.length;
 }
 
 type Fetched = RobotsRules | "unavailable";
