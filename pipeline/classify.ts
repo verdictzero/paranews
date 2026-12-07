@@ -74,7 +74,7 @@ const SCIENCE_COMMERCE = /\b(?:invests? in|investments?|funding rounds?|series [
  * procurement.
  */
 const QC_COMMERCE =
-  /^(?=.*\b(?:qubits?|quantum comput\w+|quantum computers?)\b).*\b(?:selected for|delivers? (?:a |an )?\d+-qubit|commission(?:s|ed)?|companies|production lines?|control layer|program to (?:build|deploy)|testbed|nvqlink|integration unit|launches)\b/i;
+  /^(?=.*\b(?:qubits?|quantum comput\w+|quantum computers?|quantum (?:circuits|processors?|machines|hardware)|superconducting testbed)\b).*\b(?:selected for|delivers? (?:a |an )?\d+-qubit|commission(?:s|ed)?|companies|production lines?|control layer|program to (?:build|deploy)|testbed|nvqlink|integration unit|launches)\b/i;
 
 /*
  * "Black hole" is a British and Australian budget idiom, and on the science
@@ -574,7 +574,7 @@ const ENTERTAINMENT: RegExp[] = [
   // An art marketplace listing: "Deep Blue Bigfoot (2026) by Tomas Dauksa - For Sale".
   /^.{3,80}\((?:19|20)\d{2}\) by [A-Z]/,
   // Luc Besson's Dogman (2023) and the King's X song share a cryptid's name.
-  /\bluc besson\b|\bcaleb landry jones\b|\bking's x\b|\bkamal haasan\b|\bstuck in a time loop for\b|\bshorts? video\b/i,
+  /\bluc besson\b|\bcaleb landry jones\b|\bking's x\b|\bkamal haasan\b|\bstuck in a time loop for [‘'\"“]|\bshorts? video\b/i,
   // Curry Barker's Anything But Ghosts (2027) and Phasmophobia's Resonance update filed 40 stories between them.
   /\banything but ghosts\b|\bcurry barker\b|\bphasmophobia\b|\blove ghost\b|\btheatrical release\b|\bsteam (?:preview|page|demo|release|next fest)\b|\bhorror highlights\b|\b1979'?s [“"']?the amityville horror\b|#kmjs\b|\bgabi ng lagim\b/i,
   // TV listings ("UFO Chronicles on Blaze: full details and when it's on"), music videos, a mobile racing game.
@@ -600,6 +600,8 @@ const ENTERTAINMENT: RegExp[] = [
   // A music blog's "Artist :: Title"; the Amityville remake's cast anecdotes.
   /\s::\s|\bryan reynolds\b|\bhorror crew\b|\bparanormal prison\b/i,
   /\btime loop\b[^.]{0,60}\b(?:stars? as|stars in|drama|debut)\b|\b(?:stars? as|drama)\b[^.]{0,60}\btime loop\b/i,
+  // Netflix's In a Holidaze: "a Christmas time loop romance" is a genre, not a claim.
+  /\b(?:christmas|holiday) time loop\b|\btime loop (?:romance|romcom|rom-com|comedy)\b|\bin a holidaze\b/i,
   /*
    * Apple TV's Dark Matter ran its second season through the archive window:
    * 97 recaps, finale explainers and cast interviews, every one of them filed
@@ -864,6 +866,11 @@ const OFFBEAT: RegExp[] = [
   // Digests and columns that list the week: "From Bigfoot files to a bestseller, a SWAT standoff and a 42-mile chase".
   /^from [^,]{3,40} to [^,]{3,40}, (?:a|an) |\bpublisher'?s commentary\b|\bmobile studio\b|\btom friedman'?s ufo\b|\bstudio detritus\b|\bface of halloween\b/i,
   /^(?!.*\b(?:claims?|speculation|aliens?|craft|cloaked|sightings?|theor\w+)\b).*\bsaucer of a cloud\b/i,
+  // "Police Log Highlights: Wu-Tang claims, Cheesed Cars and Ghost Hunting" lists the week;
+  // a blotter item about ghost hunters in a cemetery is a story and stays.
+  /\bpolice (?:log|blotter) highlights\b/i,
+  // A competition: "Win £200 of M&S Christmas goodies with The Warren Collection" (a Belfast recruiter).
+  /^win (?:a |an |£|\$|€)|\bgiveaway\b|\bgoodies\b/i,
   // A digest of a dozen items mentions an exorcism the way it mentions Puebla.
   /^(?:[^,]+,){8,}/,
   /\brolls-royce\b|\bgolden retrievers?\b|\bregulatory dark matter\b/i,
