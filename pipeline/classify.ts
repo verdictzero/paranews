@@ -889,6 +889,18 @@ export function isOffbeat(title: string): boolean {
   return OFFBEAT.some((re) => re.test(title));
 }
 
+/**
+ * Which rules a headline trips, for auditing: each entertainment and offbeat
+ * pattern that matches, as its source. Not used by the pipeline.
+ */
+export function explainFlags(title: string): { flag: "entertainment" | "offbeat"; rule: string }[] {
+  return [
+    ...ENTERTAINMENT.filter((re) => re.test(title)).map((re) => ({ flag: "entertainment" as const, rule: re.source })),
+    ...(OFF_TOPIC.test(title) ? [{ flag: "entertainment" as const, rule: OFF_TOPIC.source }] : []),
+    ...OFFBEAT.filter((re) => re.test(title)).map((re) => ({ flag: "offbeat" as const, rule: re.source })),
+  ];
+}
+
 const ATTRACTION =
   /\b(haunted (?:house|houses|attraction|attractions|trail|trails|hayride|maze|mansion tickets)|halloween (?:event|events|attraction|attractions)|ghost tours?|escape rooms?|theme parks?|scare (?:zone|zones|actors?)|fright fest|spirit halloween|halloween horror nights)\b/i;
 

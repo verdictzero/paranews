@@ -169,6 +169,29 @@ Query words that looked reasonable and were not: `haunted`/`haunting` (metaphors
 - Which flags hide a story: `HIDDEN_FLAGS` in `pipeline/visibility.ts` (add `attraction` there to hide Halloween attractions too; remove `weak-match` to let keyword-less search hits back in).
 - Window (30 days on site), max age at ingest (45 days), quarantine threshold (3), re-probe interval (24 h): `pipeline/config.ts`, `scripts/ingest.ts`, `pipeline/health.ts`.
 
+## Daily headline audit
+
+A scheduled Claude Code session audits what the site is showing once a day,
+following `.claude/skills/headline-audit/SKILL.md`. It reads every visible
+story from the last two days, writes rules for the misfires, measures each
+rule against the whole archive with the tools in `scripts/audit/`, adds the
+cases and their controls to `pipeline/classify.cases.txt`, and publishes by a
+hybrid policy: small, fully read changes to the classifier and publisher
+lists go straight to `main`; anything larger, or any change to clustering,
+visibility or the pipeline, arrives as a pull request.
+
+The same tools work by hand:
+
+```sh
+node scripts/audit/week.ts 2                 # what the site shows from the last 2 days
+node scripts/audit/publishers.ts             # outlets that are mostly hidden, and what still leaks
+node scripts/audit/why.ts "<headline>"       # which rules a headline trips
+node scripts/audit/members.ts "<prefix>"     # a story's members, flags and outlets
+node scripts/audit/measure.ts cand.mjs       # what a candidate rule would change
+node scripts/audit/snapshot.ts before        # then edit, then:
+node scripts/audit/snapshot.ts after && node scripts/audit/diff.ts before after
+```
+
 ## What it deliberately doesn't do
 
 - Summarize or rewrite anything. The reader copy is the publisher's text as reader mode would show it, sanitized, with the original linked; snippets are the feeds' own descriptions or the copy's first lines, capped at 300 characters.
