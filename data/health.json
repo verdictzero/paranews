@@ -1,34 +1,33 @@
 {
   "sources": {
     "amys-crypt": {
-      "status": "ok",
-      "consecutive_failures": 0,
+      "status": "failing",
+      "consecutive_failures": 1,
       "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
-      "last_item_count": 2,
-      "etag": "\"6ad4b0760177088154c1e1413a258f7b-gzip\"",
-      "last_modified": "Mon, 07 Dec 2026 03:35:38 GMT"
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_error": "HTTP 415",
+      "last_http_status": 415,
+      "last_item_count": 2
     },
     "ancient-origins": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 4,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 5,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0,
-      "etag": "\"6011352-1797226619;br\""
+      "etag": "\"6234553-1797290730;br\""
     },
     "ancient-pages": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 1,
-      "etag": "\"1f3064817d0e3d9b5a391ae61ceec269\"",
-      "last_modified": "Sun, 13 Dec 2026 19:40:31 GMT"
+      "etag": "\"1b7d067c26e45ec56e4ec7c147650344\"",
+      "last_modified": "Mon, 14 Dec 2026 20:34:30 GMT"
     },
     "anomalien": {
       "status": "disabled",
@@ -37,25 +36,25 @@
     "arxiv-uap": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 2
     },
     "avi-loeb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 6
+      "last_item_count": 5
     },
     "bad-ufos": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 82,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 83,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0,
       "last_modified": "Sun, 13 Dec 2026 13:35:47 GMT"
@@ -63,16 +62,16 @@
     "black-vault": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 7
     },
     "cfz": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 304,
       "last_item_count": 7,
       "etag": "\"fefba41de71e3e663176c8a2a74d01f1\"",
@@ -85,18 +84,18 @@
     "conversation-paranormal": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 245,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 246,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0
     },
     "conversation-ufos": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 306,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 307,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0
     },
@@ -111,16 +110,16 @@
     "dailymail-sciencetech": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 16
     },
     "dailyrecord-lochness": {
       "status": "quarantined",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_ok_at": "2026-12-02T18:10:16.660Z",
-      "last_checked_at": "2026-12-13T14:59:20.700Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_error": "not XML",
       "last_http_status": 202,
       "last_item_count": 0,
@@ -128,9 +127,9 @@
     },
     "dailystar-bigfoot": {
       "status": "quarantined",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_ok_at": "2026-12-02T18:10:16.660Z",
-      "last_checked_at": "2026-12-13T14:59:20.700Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_error": "not XML",
       "last_http_status": 202,
       "last_item_count": 0,
@@ -138,9 +137,9 @@
     },
     "dailystar-weird": {
       "status": "quarantined",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_ok_at": "2026-12-02T18:10:16.660Z",
-      "last_checked_at": "2026-12-13T14:59:20.700Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_error": "not XML",
       "last_http_status": 202,
       "last_item_count": 1,
@@ -149,21 +148,23 @@
     "defensescoop": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
-      "last_item_count": 1,
-      "etag": "W/\"2ff859fa50eae6705d3e6bcf81bf6526\"",
-      "last_modified": "Fri, 11 Dec 2026 21:11:19 GMT"
+      "consecutive_empty": 1,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
+      "last_item_count": 0,
+      "etag": "W/\"3a9ffbc420811eecea2cba99f49041ae\"",
+      "last_modified": "Mon, 14 Dec 2026 21:17:51 GMT"
     },
     "disclosure-yearbook": {
-      "status": "failing",
-      "consecutive_failures": 2,
-      "last_ok_at": "2026-12-13T01:31:29.325Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_error": "HTTP 403",
-      "last_http_status": 403,
-      "last_item_count": 0
+      "status": "ok",
+      "consecutive_failures": 0,
+      "consecutive_empty": 1,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
+      "last_item_count": 0,
+      "etag": "W/\"6ee20-ehJXoW3ExMlC9rQ76RnCSHlu1/M\""
     },
     "express-weird": {
       "status": "disabled",
@@ -172,422 +173,424 @@
     "gn-abduction-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 43
+      "last_item_count": 28
     },
     "gn-abduction-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 45
+      "last_item_count": 43
     },
     "gn-archaeology-deep-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 2
+      "last_item_count": 4
     },
     "gn-archaeology-sites-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 1
+      "last_item_count": 2
     },
     "gn-astrobiology-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 25
+      "last_item_count": 26
     },
     "gn-contact-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 8
+      "last_item_count": 13
     },
     "gn-cryptids-au": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 92
+      "last_item_count": 91
     },
     "gn-cryptids-c-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 58
+      "last_item_count": 56
     },
     "gn-cryptids-c-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 59
+      "last_item_count": 56
     },
     "gn-cryptids-ca": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 93
+      "last_item_count": 91
     },
     "gn-cryptids-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 93
+      "last_item_count": 69
     },
     "gn-cryptids-ie": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 93
+      "last_item_count": 92
     },
     "gn-cryptids-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 93
+      "last_item_count": 92
     },
     "gn-exoarch-anomalies-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 20,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 21,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0
     },
     "gn-exoarch-artifacts-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 7
     },
     "gn-fortean-a-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 27
+      "last_item_count": 25
     },
     "gn-fortean-a-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 26
+      "last_item_count": 25
     },
     "gn-fortean-b-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 43
+      "last_item_count": 36
     },
     "gn-fortean-b-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 43
+      "last_item_count": 38
     },
     "gn-fortean-c-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 7
+      "last_item_count": 6
     },
     "gn-fortean-d-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 1,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 1
+      "last_item_count": 0
     },
     "gn-ghostcam-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 1,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 2
+      "last_item_count": 0
     },
     "gn-ghosts-a-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 20
+      "last_item_count": 22
     },
     "gn-ghosts-a-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 41
+      "last_item_count": 40
     },
     "gn-ghosts-au": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 40
+      "last_item_count": 39
     },
     "gn-ghosts-b-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 31
+      "last_item_count": 38
     },
     "gn-ghosts-b-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 43
+      "last_item_count": 42
     },
     "gn-ghosts-ca": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 40
+      "last_item_count": 39
     },
     "gn-ghosts-ie": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 41
     },
     "gn-mysteries-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 52
+      "last_item_count": 58
     },
     "gn-ooparts-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 5,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 6,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0
     },
     "gn-paranormal-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 42
+      "last_item_count": 40
     },
     "gn-paranormal-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 41
+      "last_item_count": 40
     },
     "gn-science-a-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 57
+      "last_item_count": 61
     },
     "gn-science-a-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 56
+      "last_item_count": 58
     },
     "gn-science-b-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 72
+      "last_item_count": 73
     },
     "gn-science-b-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 90
+      "last_item_count": 94
     },
     "gn-science-c-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 12
     },
     "gn-temporal-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 16
+      "last_item_count": 18
     },
     "gn-temporal-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 15
+      "last_item_count": 18
     },
     "gn-ufo-au": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 100
     },
     "gn-ufo-ca": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 100
     },
     "gn-ufo-figures-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 15
+      "last_item_count": 18
     },
     "gn-ufo-gb": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 99
     },
     "gn-ufo-ie": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 100
     },
     "gn-ufo-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 100
     },
     "gn-warren-cases-us": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 1
     },
     "jason-colavito": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 6,
-      "last_modified": "Mon, 14 Dec 2026 05:37:04 GMT"
+      "last_modified": "Mon, 14 Dec 2026 23:26:05 GMT"
     },
     "kevin-randle": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
       "last_item_count": 1,
-      "etag": "W/\"cba64b0e4e48bff7aae87edbaca46224e6898f6757a7b3843df773a8b4c47c89\"",
-      "last_modified": "Sun, 13 Dec 2026 01:45:21 GMT"
+      "etag": "W/\"9c9a776502cc74f4d0a8f4572c09cfe7f19e781c691eb4e9d4e25d7dfb9db4f5\"",
+      "last_modified": "Mon, 14 Dec 2026 15:06:42 GMT"
     },
     "liberation-times": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
       "last_item_count": 7,
-      "etag": "W/\"ceefe5f49ac678cb65ebd236f445ddb5\""
+      "etag": "W/\"297e3c993e26896a89ad5878a3f60f58\""
     },
     "livescience": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 7
     },
     "lochness-mystery": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 304,
       "last_item_count": 2,
       "etag": "W/\"c62b0772f46ca36da29af379d116b95ea655a2bba3b8c0de992a83ce3e4bdd0f\"",
@@ -596,17 +599,17 @@
     "metabunk": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 3,
-      "last_modified": "Mon, 14 Dec 2026 05:37:05 GMT"
+      "last_modified": "Mon, 14 Dec 2026 23:26:05 GMT"
     },
     "mirror-ghosts": {
       "status": "quarantined",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_ok_at": "2026-12-02T18:10:16.660Z",
-      "last_checked_at": "2026-12-13T14:59:20.700Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_error": "not XML",
       "last_http_status": 202,
       "last_item_count": 0,
@@ -614,9 +617,9 @@
     },
     "mirror-weird": {
       "status": "quarantined",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "last_ok_at": "2026-12-02T18:10:16.660Z",
-      "last_checked_at": "2026-12-13T14:59:20.700Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_error": "not XML",
       "last_http_status": 202,
       "last_item_count": 1,
@@ -629,62 +632,62 @@
     "new-england-folklore": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 2,
-      "etag": "W/\"35c51b62949d605487626357382b7fc8954f5fd42e43cb05d17d5d58c9aba246\"",
-      "last_modified": "Sun, 13 Dec 2026 22:01:38 GMT"
+      "etag": "W/\"3cddf6da0a8d0f573dec296b68ac28e523fb58e3c18bc29fa92e00d37cd056ce\"",
+      "last_modified": "Mon, 14 Dec 2026 15:04:08 GMT"
     },
     "newsnation-ufo": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 23,
-      "etag": "W/\"4104acda73550e5d717523282e69cf3d\"",
-      "last_modified": "Mon, 14 Dec 2026 04:57:44 GMT"
+      "etag": "W/\"cdcd0c53e5d06538951cb7e393e0e103\"",
+      "last_modified": "Mon, 14 Dec 2026 22:52:46 GMT"
     },
     "nypost-aliens": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 7,
-      "etag": "W/\"3cfdae06cf8e76f40249b5a09968b126\"",
-      "last_modified": "Mon, 14 Dec 2026 05:32:54 GMT"
+      "etag": "W/\"ce07959d5ce648ca8d5c3a768ff4760b\"",
+      "last_modified": "Mon, 14 Dec 2026 23:26:08 GMT"
     },
     "nypost-bigfoot": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 2,
-      "etag": "W/\"1f59c1cb2700ba0e525c94b14ea39904\"",
-      "last_modified": "Mon, 14 Dec 2026 05:06:48 GMT"
+      "last_item_count": 1,
+      "etag": "W/\"b9a6a0234cec256abf50070a6a92cf81\"",
+      "last_modified": "Mon, 14 Dec 2026 23:26:01 GMT"
     },
     "nypost-ghosts": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 4,
-      "etag": "W/\"1f59c1cb2700ba0e525c94b14ea39904\"",
-      "last_modified": "Mon, 14 Dec 2026 05:06:48 GMT"
+      "last_item_count": 2,
+      "etag": "W/\"ce07959d5ce648ca8d5c3a768ff4760b\"",
+      "last_modified": "Mon, 14 Dec 2026 23:26:08 GMT"
     },
     "nypost-ufos": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 7,
-      "etag": "W/\"1f59c1cb2700ba0e525c94b14ea39904\"",
-      "last_modified": "Mon, 14 Dec 2026 05:06:48 GMT"
+      "etag": "W/\"b9a6a0234cec256abf50070a6a92cf81\"",
+      "last_modified": "Mon, 14 Dec 2026 23:26:01 GMT"
     },
     "openminds": {
       "status": "disabled",
@@ -693,85 +696,87 @@
     "paranormal-chronicles": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
-      "last_item_count": 1,
-      "last_modified": "Mon, 23 Nov 2026 09:01:23 GMT"
+      "consecutive_empty": 1,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
+      "last_item_count": 0,
+      "last_modified": "Mon, 23 Nov 2026 13:01:21 GMT"
     },
     "phantoms-and-monsters": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 19,
-      "etag": "W/\"451443d8a28201d280c5424edd21dc65\"",
-      "last_modified": "Sun, 13 Dec 2026 18:10:20 GMT"
+      "last_item_count": 20,
+      "etag": "W/\"f27ed72d0272ba91b7427bbcfdc3bb59\"",
+      "last_modified": "Mon, 14 Dec 2026 18:00:45 GMT"
     },
     "phys-physics": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 6
+      "last_item_count": 3
     },
     "phys-space": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 15
+      "last_item_count": 16
     },
     "quanta": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 3,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
+      "consecutive_empty": 4,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
       "last_item_count": 0,
-      "etag": "\"ebc0d47c2165cb09029d8e989dd1072c-gzip\"",
-      "last_modified": "Fri, 11 Dec 2026 17:21:34 GMT"
+      "etag": "\"b0ba3ff37a3401055b6508589953880e-gzip\"",
+      "last_modified": "Mon, 14 Dec 2026 17:26:03 GMT"
     },
     "sasquatch-chronicles": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 9,
-      "etag": "W/\"628115dcfbf22cd8c1e2bd9caff06ba7\"",
-      "last_modified": "Mon, 14 Dec 2026 04:02:08 GMT"
+      "last_item_count": 10,
+      "etag": "W/\"36cd5e60d1339076c52a20203d6c6974\"",
+      "last_modified": "Mon, 14 Dec 2026 22:04:41 GMT"
     },
     "sciencealert": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 1,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 1,
-      "etag": "W/\"0965b2cdc5ea834e99801691be28c5b3\"",
-      "last_modified": "Mon, 14 Dec 2026 01:00:00 GMT"
+      "last_item_count": 0,
+      "etag": "W/\"de9a86a4dcc260b7de904347a49032a2\"",
+      "last_modified": "Mon, 14 Dec 2026 19:00:00 GMT"
     },
     "scu": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 5,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
+      "consecutive_empty": 6,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
       "last_item_count": 0,
-      "last_modified": "Thu, 10 Dec 2026 05:47:08 GMT"
+      "last_modified": "Mon, 14 Dec 2026 23:26:04 GMT"
     },
     "sharon-hill": {
       "status": "ok",
       "consecutive_failures": 0,
-      "consecutive_empty": 8,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "consecutive_empty": 9,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 0
     },
@@ -780,34 +785,32 @@
       "consecutive_failures": 0
     },
     "skeptical-inquirer": {
-      "status": "ok",
-      "consecutive_failures": 0,
-      "consecutive_empty": 1,
+      "status": "failing",
+      "consecutive_failures": 1,
       "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
-      "last_item_count": 0,
-      "etag": "\"8a79666312380a793507257b0a707050\"",
-      "last_modified": "Wed, 09 Dec 2026 17:26:43 GMT"
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_error": "HTTP 415",
+      "last_http_status": 415,
+      "last_item_count": 0
     },
     "spooky-isles": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 5,
-      "last_modified": "Mon, 14 Dec 2026 04:15:18 GMT"
+      "last_modified": "Mon, 14 Dec 2026 19:10:39 GMT"
     },
     "spr": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
-      "last_item_count": 6,
-      "etag": "W/\"1797200328\"",
-      "last_modified": "Sun, 13 Dec 2026 22:18:48 GMT"
+      "last_item_count": 4,
+      "etag": "W/\"1797253120\"",
+      "last_modified": "Mon, 14 Dec 2026 12:58:40 GMT"
     },
     "the-debrief": {
       "status": "quarantined",
@@ -822,31 +825,31 @@
     "ufo-chronicles": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
       "last_item_count": 1,
-      "etag": "W/\"4096e07c068ef2c1ef836cbe06bca41b2c9846472907a69d82d5dae8adc998c4\"",
-      "last_modified": "Sat, 12 Dec 2026 14:06:48 GMT"
+      "etag": "W/\"331c47019371f1bd24a1ce3f9b771d7c12ce0a462a7bd2e5c5a5c24955051628\"",
+      "last_modified": "Mon, 14 Dec 2026 15:09:38 GMT"
     },
     "ufo-sightings-hotspot": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
-      "last_http_status": 304,
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
+      "last_http_status": 200,
       "last_item_count": 8,
-      "etag": "W/\"6910177e788072f228aa913b60137e315c975d3e3f88ca48b4d6ccaf9751a2b3\"",
-      "last_modified": "Sun, 13 Dec 2026 12:29:41 GMT"
+      "etag": "W/\"8f98e00cb1551dad8fc4638e8a30d776a8c77b3eab1c42a623eeb48672f48ca9\"",
+      "last_modified": "Mon, 14 Dec 2026 15:08:29 GMT"
     },
     "unexplained-mysteries": {
       "status": "ok",
       "consecutive_failures": 0,
-      "last_ok_at": "2026-12-14T05:37:03.884Z",
-      "last_checked_at": "2026-12-14T05:37:03.884Z",
+      "last_ok_at": "2026-12-14T23:26:04.607Z",
+      "last_checked_at": "2026-12-14T23:26:04.607Z",
       "last_http_status": 200,
       "last_item_count": 4,
-      "last_modified": "Sun, 13 Dec 2026 13:11:27 GMT"
+      "last_modified": "Mon, 14 Dec 2026 14:45:45 GMT"
     },
     "uva-dops": {
       "status": "quarantined",
